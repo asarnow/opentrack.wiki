@@ -16,6 +16,7 @@
  * Add to `.bashrc` or `.profile` to make permanent
 5. Workaround for OpenCV CMake module bug as of May 11, 2015
  * `cp mxe/usr/i686-w64-mingw32.shared/lib/*.cmake mxe/usr/i686-w64-mingw32.shared/`
+
 ## Build opentrack using CMake
 1. Prepare build directory
  * `git clone https://github.com/opentrack/opentrack.git`
