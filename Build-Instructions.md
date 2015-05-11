@@ -7,7 +7,7 @@
         libltdl-dev libssl-dev libxml-parser-perl make openssl patch perl pkg-config
         python ruby scons sed unzip wget xz-utils`
 2. Clone MXE repository
- * `git clone git clone https://github.com/mxe/mxe.git`
+ * `clone https://github.com/mxe/mxe.git`
 3. Install Windows Qt5 and OpenCV dependencies
  * `cd mxe`
  * `make make qtbase qtconnectivity qtserialport opencv MXE_TARGETS='i686-w64-mingw32.shared'`
@@ -17,13 +17,17 @@
 5. Workaround for OpenCV CMake module bug as of May 11, 2015
  * `cp mxe/usr/i686-w64-mingw32.shared/lib/*.cmake mxe/usr/i686-w64-mingw32.shared/`
 ## Build opentrack using CMake
-1. Generate Makefile
+1. Prepare build directory
+ * `git clone https://github.com/opentrack/opentrack.git`
+ * `cd opentrack && mkdir build && cd build`
+2. Generate Makefile
  * `cmake -DCMAKE_TOOLCHAIN_FILE=$(pwd)/../cmake/mxe-mingw-w64.cmake -DCMAKE_PREFIX_PATH=<PATH_TO_MXE>/mxe/usr/i686-w64-mingw32.shared/qt5 ..`
-2. Workaround for OpenCV CMake module bug as of May 11, 2015
+3. Workaround for OpenCV CMake module bug as of May 11, 2015
  * CMake fails to find OpenCV library because of incorrect module search path
  * Manually edit `CMakeCache.txt` file
   * Change `OpenCV_DIR` and `OpenCV_CONFIG_PATH` from "`mxe/usr/i686-w64-mingw32.shared/`" to "`mxe/usr/i686-w64-mingw32.shared/lib`"
   * Re-run above cmake command
   * CMake should generate Makefile
-3. Compile opentrack
+4. Compile opentrack
  * `make`
+ * **NOTE:** Running the opentrack binary will require copying several DLLs from MXE to the build directory, as well as the Qt5 platforms directory.
