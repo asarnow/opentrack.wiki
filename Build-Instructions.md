@@ -13,7 +13,7 @@
  * `make make qtbase qtconnectivity qtserialport opencv MXE_TARGETS='i686-w64-mingw32.shared'`
 4. Add mxe binaries to path
  * `export PATH=$PATH:<PATH_TO_MXE>/mxe/usr/bin`
- * Add to .bashrc or .profile to make permanent
+ * Add to `.bashrc` or `.profile` to make permanent
 5. Workaround for OpenCV CMake module bug as of May 11, 2015
  * `cp mxe/usr/i686-w64-mingw32.shared/lib/*.cmake mxe/usr/i686-w64-mingw32.shared/`
 ## Build opentrack using CMake
@@ -21,8 +21,8 @@
  * `cmake -DCMAKE_TOOLCHAIN_FILE=$(pwd)/../cmake/mxe-mingw-w64.cmake -DCMAKE_PREFIX_PATH=<PATH_TO_MXE>/mxe/usr/i686-w64-mingw32.shared/qt5 ..`
 2. Workaround for OpenCV CMake module bug as of May 11, 2015
  * CMake fails to find OpenCV library because of incorrect module search path
- * Manually edit CMakeCache.txt file
-  * Change OpenCV_DIR and OpenCV_CONFIG_PATH from "mxe/usr/i686-w64-mingw32.shared/" to "mxe/usr/i686-w64-mingw32.shared/lib"
+ * Manually edit `CMakeCache.txt` file
+  * Change `OpenCV_DIR` and `OpenCV_CONFIG_PATH` from "`mxe/usr/i686-w64-mingw32.shared/`" to "`mxe/usr/i686-w64-mingw32.shared/lib`"
   * Re-run above cmake command
   * CMake should generate Makefile
 3. Compile opentrack
