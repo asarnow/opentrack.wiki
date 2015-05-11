@@ -30,4 +30,4 @@
   * CMake should generate Makefile
 4. Compile opentrack
  * `make`
- * **NOTE:** Running the opentrack binary will require copying several DLLs from MXE to the build directory, as well as the Qt5 platforms directory.
+ * **NOTE:** Running the opentrack binary will require copying several DLLs from MXE to the build directory, as well as the Qt5 platforms directory and the other required files (dummy TrackIR executable, supported games .csv, etc).
