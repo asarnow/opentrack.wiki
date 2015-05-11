@@ -2,9 +2,9 @@
 ### NOTE: These build instructions are unsupported!!!
 ## Setup MXE
 1. Install MXE dependencies
- * `sudo apt-get install autoconf automake autopoint bash bison bzip2 cmake flex \
-        gettext git g++ g++-multilib gperf intltool libc6-dev-i386 libffi-dev libtool \
-        libltdl-dev libssl-dev libxml-parser-perl make openssl patch perl pkg-config \
+ * `sudo apt-get install autoconf automake autopoint bash bison bzip2 cmake flex
+        gettext git g++ g++-multilib gperf intltool libc6-dev-i386 libffi-dev libtool
+        libltdl-dev libssl-dev libxml-parser-perl make openssl patch perl pkg-config
         python ruby scons sed unzip wget xz-utils`
 2. Clone MXE repository
  * `git clone git clone https://github.com/mxe/mxe.git`
